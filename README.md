@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CodePrint
 
 Turn screenshots of your source code and program output into a single A4 portrait PDF.
@@ -51,3 +52,6 @@ HTML5, CSS3, vanilla JavaScript (ES6+), the Canvas API, and [jsPDF](https://gith
 - Images over 12,000 px on a side or 30 MB are rejected.
 - Images are capped at 4000 px on the long side when embedded in the PDF.
 - Auto-crop is heuristic. Always check the box before applying, especially for screenshots with mixed backgrounds.
+=======
+# vadverse-codeprint
+>>>>>>> f0078ffe175847f133dc305a1f15532bf84c83d4
