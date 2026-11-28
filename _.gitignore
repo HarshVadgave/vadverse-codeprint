@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Generated output and local test files
+CodePrint_Experiment.pdf
+*.pdf
+test-images/
+screenshots/
+
+# If you ever add tooling later
+node_modules/
+.env

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodePrint – A4 screenshot sheet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>VadVerse-CodePrint</h1>
+  <p>Helping students of Viva Institute of Technology (IIT Shirgaon) organize their code and output screenshots into a single, print-ready A4 page.</p>
+</header>
+<main class="app">
+  <section class="panel">
+    <div class="card">
+      <div class="card-head"><h2>Source code</h2><span id="codeCount" class="count">0 / 3</span></div>
+      <div class="drop" id="codeDrop" tabindex="0" role="button" aria-label="Add source code screenshots">
+        <strong>Drop 1–3 screenshots here</strong><span>or click to browse · PNG, JPG, WebP</span>
+        <input type="file" id="codeInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      </div>
+      <ul class="thumbs" id="codeList"></ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Program output</h2><span id="outCount" class="count">0 / 1</span></div>
+      <div class="drop" id="outDrop" tabindex="0" role="button" aria-label="Add output screenshot">
+        <strong>Drop 1 screenshot here</strong><span>or click to browse · a new file replaces the old one</span>
+        <input type="file" id="outInput" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <ul class="thumbs" id="outList"></ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Page options</h2></div>
+      <div class="fields">
+        <label>Experiment no.<input id="expNo" type="text" maxlength="12" placeholder="e.g. 4"></label>
+        <label>Experiment title<input id="expTitle" type="text" maxlength="80" placeholder="e.g. Linked list in C"></label>
+        <label>Margin (mm)<input id="margin" type="number" min="0" max="40" step="1" value="10"></label>
+        <label>Spacing (mm)<input id="gap" type="number" min="0" max="20" step="1" value="4"></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="genBtn" class="primary">Download PDF</button>
+      <button id="printBtn">Print preview</button>
+      <button id="resetBtn" class="ghost">Reset all</button>
+    </div>
+  </section>
+  <section class="preview">
+    <div class="bar">
+      <h2>A4 preview</h2>
+      <div class="zoom">
+        <button id="zOut" aria-label="Zoom out">−</button>
+        <span id="zVal">100%</span>
+        <button id="zIn" aria-label="Zoom in">+</button>
+        <button id="zFit">Fit</button>
+      </div>
+    </div>
+    <div id="warn" class="warn" hidden></div>
+    <div class="stage" id="stage"><div class="page" id="page"></div></div>
+  </section>
+</main>
+<div class="modal" id="cropModal" hidden role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="cropTitle">Crop screenshot</h2><span id="cropName" class="count nm2"></span><button id="cropClose" class="ghost" aria-label="Close without applying">✕</button></div>
+    <div class="sheet-body">
+      <div>
+        <div class="ed-bar"><span class="count">Original with crop box</span>
+          <div class="zoom"><button id="edZOut" aria-label="Zoom out">−</button><span id="edZoom">100%</span><button id="edZIn" aria-label="Zoom in">+</button><button id="edZFit">Fit</button></div></div>
+        <div class="ed-stage" id="edStage"><div class="ed-wrap" id="edWrap"><img id="edImg" alt="Original screenshot" draggable="false">
+          <div class="crop" id="edRect"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div></div>
+      </div>
+      <aside class="side">
+        <h3>Cropped preview</h3>
+        <div class="prev"><canvas id="edPrev" width="1" height="1"></canvas></div>
+        <p id="edDims" class="count"></p><p id="edCrop" class="count"></p>
+        <label class="mrg">Safety margin (%)<input id="edMargin" type="number" min="0" max="10" step="0.5" value="2"></label>
+        <p id="cropNote" class="note" aria-live="polite"></p>
+      </aside>
+    </div>
+    <div class="sheet-foot">
+      <button id="cropAuto" data-mode="auto">Auto Crop</button>
+      <button id="cropManual" data-mode="manual">Manual Crop</button>
+      <button id="cropOrig" data-mode="original">Keep Original</button>
+      <button id="cropReset">Reset</button>
+      <button id="cropApply" class="primary">Apply Crop</button>
+    </div>
+  </div>
+</div>
+<footer class="foot">
+  <span>© 2026 VADVERSE. Made with ♥ by Harsh Vadgave, for students of Viva Institute Of Technology.</span>
+  <span class="brand">VadVerse</span>
+</footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
